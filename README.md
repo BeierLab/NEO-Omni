@@ -3,11 +3,11 @@
 </p>
 
 <p align="center">
-  Ningning Wang · Zhiyuan Han · Wenwen Tong · Hewei Guo · Haiwen Diao<br>
-  Jiahao Wang · Lewei Lu · Ziwei Liu · Beier Zhu · Xun Yang
+  Ningning Wang<sup>1,2</sup> · Zhiyuan Han<sup>1,2</sup> · Wenwen Tong<sup>2</sup> · Hewei Guo<sup>2</sup> · Haiwen Diao<sup>3</sup><br>
+  Jiahao Wang<sup>2</sup> · Lewei Lu<sup>2</sup> · Ziwei Liu<sup>3</sup> · Beier Zhu<sup>1</sup> · Xun Yang<sup>1</sup>
 </p>
 <p align="center">
-  USTC &nbsp;&nbsp; SenseTime Research &nbsp;&nbsp; NTU
+  <sup>1</sup>USTC &nbsp;&nbsp; <sup>2</sup>SenseTime Research &nbsp;&nbsp; <sup>3</sup>NTU
 </p>
 
 <p align="center">
