@@ -91,6 +91,9 @@ h1 { font-size: 88px; font-weight: 800; line-height: 1.13; }
 .authors div, .institutions, .resources { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 19px; }
 .authors div + div { margin-top: 4px; }
 .authors span, .institutions span { white-space: nowrap; }
+.intro sup { font-size: .7em; line-height: 0; }
+.authors sup { margin-left: 1px; }
+.institutions sup { margin-right: 2px; }
 .institutions { margin-top: 15px; color: var(--copy); font-size: 16px; gap: 0 24px; }
 .resources { gap: 12px; margin-top: 30px; }
 .resources > * {
