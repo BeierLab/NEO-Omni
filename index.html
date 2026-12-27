@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NEO-Omni | From Pixels to Sounds</title>
+  <meta name="description" content="NEO-Omni brings audio, vision, and language into one encoder-free backbone. Explore the 2B and 9B models and results on 11 audio and audio-video benchmarks.">
+  <meta name="theme-color" content="#ffffff">
+  <meta property="og:title" content="NEO-Omni: From Pixels to Sounds">
+  <meta property="og:description" content="Towards Native Omni-Modal Understanding">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://raw.githubusercontent.com/BeierLab/NEO-Omni/main/assets/neo-omni.png">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="site.js" defer></script>
+</head>
+<body id="top">
+  <header>
+    <div class="nav-bar">
+      <a class="brand" href="#top"><img src="assets/mark.svg" alt="" width="36" height="32">NEO-Omni</a>
+      <nav id="navigation" aria-label="Project">
+        <a href="#overview">Overview</a>
+        <a href="#method">Method</a>
+        <a href="#results">Results</a>
+        <a href="#citation">Citation</a>
+      </nav>
+      <a class="repository" href="https://github.com/BeierLab/NEO-Omni">
+        <img src="assets/icons/github.svg" width="20" height="20" alt="">GitHub
+        <img src="assets/icons/arrow-up-right.svg" width="16" height="16" alt="">
+      </a>
+      <button id="menu" aria-label="Open navigation" aria-controls="navigation" aria-expanded="false"><img src="assets/icons/menu.svg" alt=""></button>
+    </div>
+  </header>
+  <main>
+    <section class="hero" id="overview" aria-labelledby="model">
+      <img class="wave" src="assets/pixels-to-sounds.webp" width="2172" height="724" alt="" fetchpriority="high">
+      <div class="intro">
+        <h1 id="model">NEO-Omni</h1>
+        <p class="subtitle">From Pixels to Sounds <span><span class="dash">– </span>Towards Native Omni&#8209;Modal Understanding</span></p>
+        <div class="authors">
+          <div>
+            <span>Ningning Wang<sup>1,2</sup></span>
+            <span>Zhiyuan Han<sup>1,2</sup></span>
+            <span>Wenwen Tong<sup>2,‡</sup></span>
+            <span>Hewei Guo<sup>2</sup></span>
+            <span>Haiwen Diao<sup>3</sup></span>
+          </div>
+          <div>
+            <span>Jiahao Wang<sup>2</sup></span>
+            <span>Lewei Lu<sup>2,†</sup></span>
+            <span>Ziwei Liu<sup>3</sup></span>
+            <span>Beier Zhu<sup>1,†</sup></span>
+            <span>Xun Yang<sup>1,†</sup></span>
+          </div>
+        </div>
+        <div class="institutions"><span><sup>1</sup>USTC</span><span><sup>2</sup>SenseTime Research</span><span><sup>3</sup>NTU</span></div>
+        <div class="roles"><span>† Co-corresponding authors</span><span>‡ Project lead</span></div>
+        <div class="resources" aria-label="Project resources">
+          <button data-resource="paper" aria-haspopup="dialog" title="arXiv preprint coming soon"><img src="assets/icons/file-text.svg" alt="">arXiv</button>
+          <a href="https://github.com/BeierLab/NEO-Omni" title="GitHub repository · Code coming soon"><img src="assets/icons/github.svg" alt="">Code</a>
+          <button data-resource="models" aria-haspopup="dialog" title="2B and 9B checkpoints coming soon"><img src="assets/icons/boxes.svg" alt="">Models</button>
+          <button data-resource="demo" aria-haspopup="dialog" title="Interactive demo coming soon"><img src="assets/icons/play.svg" alt="">Demo</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="abstract" class="section">
+      <div class="prose">
+        <h2>Abstract</h2>
+        <p><strong>NEO-Omni</strong> is a native omni-modal model that processes audio, visual, and textual tokens in a single encoder-free backbone. Instead of relying on separate pretrained audio and visual encoders, it learns to connect sounds, images, and language directly. It interleaves audio and video tokens in temporal order and extends Native RoPE to align them on a shared timeline.</p>
+        <p>We train two variants, <strong>2B and 9B</strong>, with an estimated 80.81B additional tokens. Across 11 audio and audio-video understanding benchmarks, NEO-Omni-9B outperforms Gemma 4 12B Unified on 10, with an average gain of 8.34 points. The smaller 2B model surpasses it on 8. Both variants score higher than Gemma on all 6 audio-video benchmarks.</p>
+      </div>
+    </section>
+
+    <section class="section" id="method">
+      <div class="wide">
+        <h2>Method</h2>
+        <div class="switcher" role="group" aria-label="Method figure">
+          <button aria-pressed="true" data-figure="overview">Architecture</button>
+          <button aria-pressed="false" data-figure="rope">Native RoPE</button>
+          <button aria-pressed="false" data-figure="training">Training</button>
+        </div>
+        <figure>
+          <div class="figure-view">
+            <a id="enlarge" href="assets/overview.png" aria-label="Expand figure" title="Expand figure">
+              <img id="diagram" src="assets/overview.png" loading="lazy" alt="Audio, patch, and word embeddings feed a unified NEO-Omni backbone that generates text.">
+              <img class="expand" src="assets/icons/expand.svg" alt="">
+            </a>
+          </div>
+          <figcaption>Lightweight embedding layers map audio, images, and text into a shared token space. A single backbone processes the interleaved tokens and generates a text response.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" id="results">
+      <div class="wide">
+        <h2>Benchmark results</h2>
+        <p class="lead">NEO-Omni-9B scores higher than Qwen3-Omni-30B-A3B on 4 of 6 audio-video benchmarks. On MER-UniBench, the 9B and 2B models rank first and second among the models in our study.</p>
+        <div class="switcher" role="group" aria-label="Benchmark group">
+          <button aria-pressed="true" data-group="all">Summary</button>
+          <button aria-pressed="false" data-group="audio">Audio</button>
+          <button aria-pressed="false" data-group="video">Audio-video</button>
+        </div>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Benchmark scores">
+          <table id="scores">
+            <caption>Average scores on 11 benchmarks</caption>
+            <thead></thead>
+            <tbody></tbody>
+          </table>
+          <noscript><a href="https://github.com/BeierLab/NEO-Omni#results">View scores on GitHub</a></noscript>
+        </div>
+        <div class="table-footer">
+          <p id="metric" aria-live="polite"></p>
+          <a id="download" download="neo-omni-results.csv"><img src="assets/icons/download.svg" alt="">Download CSV</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="citation">
+      <div class="prose">
+        <h2>Citation</h2>
+        <div class="bib">
+          <div class="bib-nav">
+            <span>BibTeX</span>
+            <button id="copy" aria-live="polite"><img src="assets/icons/copy.svg" alt=""><span>Copy</span></button>
+          </div>
+          <pre><code id="entry">@misc{wang_neo_omni,
+  title  = {From Pixels to Sounds -- Towards Native Omni-Modal Understanding},
+  author = {Wang, Ningning and Han, Zhiyuan and Tong, Wenwen and Guo, Hewei
+            and Diao, Haiwen and Wang, Jiahao and Lu, Lewei and Liu, Ziwei
+            and Zhu, Beier and Yang, Xun},
+  url    = {https://github.com/BeierLab/NEO-Omni}
+}</code></pre>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wide">
+      <a class="brand" href="#top"><img src="assets/mark.svg" alt="" width="28" height="24">NEO-Omni</a>
+      <a href="#top">Back to top <img src="assets/icons/arrow-up.svg" alt=""></a>
+    </div>
+  </footer>
+  <dialog id="resource" aria-labelledby="resource-title">
+    <form method="dialog"><button class="close" aria-label="Close"><img src="assets/icons/x.svg" alt=""></button></form>
+    <div class="status">Coming soon</div>
+    <h3 id="resource-title"></h3>
+    <p></p>
+    <div class="actions">
+      <a id="related"></a>
+      <a href="https://github.com/BeierLab/NEO-Omni">GitHub <img src="assets/icons/arrow-up-right.svg" alt=""></a>
+    </div>
+  </dialog>
+  <dialog id="lightbox" aria-label="Full-size figure">
+    <form method="dialog"><button class="close" aria-label="Close figure"><img src="assets/icons/x.svg" alt=""></button></form>
+    <div class="scroll"><img alt=""></div>
+  </dialog>
+</body>
+</html>
