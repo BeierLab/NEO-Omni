@@ -21,7 +21,9 @@
 
 **NEO-Omni** is a family of native omni-modal models that understand audio, images, video, and text in a single encoder-free backbone. The **2B** and **9B** variants align sounds with video frames on a shared timeline and generate text responses.
 
-**Available now:** [Inference code](neo_omni/) for both model sizes and [evaluation tools](benchmarks/README.md) for 13 benchmarks. The **2B and 9B checkpoints**, **interactive demo**, and **arXiv preprint** are coming soon.
+**Available now:** [Inference code](neo_omni/) for both model sizes and [evaluation tools](benchmarks/README.md) for 13 benchmarks. Select **Live Demo** on the project page to try NEO-Omni-9B in your browser. The arXiv preprint is coming soon.
+
+**Hugging Face:** [NEO-Omni-9B](https://huggingface.co/nn-wang/Neo-Omni-v1-1226-9B) · [NEO-Omni-2B](https://huggingface.co/nn-wang/Neo-Omni-v1-1226-2B). Access may be restricted until the weights finish uploading.
 
 [Project page](https://beierlab.github.io/Neo-Omni/) · [Page source](https://github.com/BeierLab/NEO-Omni/tree/gh-pages) · [Offline preview](https://github.com/BeierLab/NEO-Omni/archive/refs/heads/gh-pages.zip) (extract and open `index.html`)
 
