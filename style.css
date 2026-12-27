@@ -82,13 +82,10 @@ h1 { font-size: 88px; font-weight: 800; line-height: 1.13; }
   font: 550 26px/1.4 Jakarta, Inter, sans-serif;
 }
 .authors { margin-top: 31px; font-size: 17px; font-weight: 500; line-height: 1.7; }
-.authors div, .institutions, .roles, .resources { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 19px; }
+.authors div, .institutions, .resources { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 19px; }
 .authors div + div { margin-top: 4px; }
 .authors span, .institutions span { white-space: nowrap; }
-sup { font-size: .69em; margin: 0 1px; color: var(--blue); font-weight: 600; line-height: 0; }
 .institutions { margin-top: 15px; color: var(--copy); font-size: 16px; gap: 0 24px; }
-.institutions sup { margin-right: 3px; }
-.roles { font-size: 13px; color: var(--subtle); margin-top: 6px; }
 .resources { gap: 12px; margin-top: 30px; }
 .resources > * {
   background: var(--ink);
@@ -232,7 +229,6 @@ dialog p { font-size: 16px; line-height: 1.65; }
   .authors div { display: contents; }
   .authors span { margin: 0 5px; display: inline-block; }
   .institutions { gap: 0 14px; font-size: 14px; }
-  .roles { font-size: 12px; }
   .resources { gap: 8px; margin-top: 24px; }
   .resources > * { height: 42px; padding: 0 16px; font-size: 14px; }
   .hero { padding-bottom: 125px; }
@@ -262,7 +258,6 @@ dialog p { font-size: 16px; line-height: 1.65; }
   .hero .subtitle > span { max-width: 325px; margin: 3px auto 0; text-wrap: balance; }
   .authors { max-width: 400px; font-size: 14px; }
   .authors span { margin: 0 4px; }
-  .roles { column-gap: 12px; }
   .resources { display: grid; grid-template-columns: 126px 126px; }
   .wave { height: 122px; }
   .switcher button { font-size: 13px; padding: 6px 10px; }
