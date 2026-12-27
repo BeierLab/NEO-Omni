@@ -10,6 +10,12 @@
   font-weight: 200 800;
   font-display: swap;
 }
+@font-face {
+  font-family: Rocket;
+  src: url("assets/fonts/rocket.woff2") format("woff2");
+  unicode-range: U+1F680;
+  font-display: swap;
+}
 :root {
   --ink: #101727;
   --copy: #394457;
@@ -102,7 +108,9 @@ h1 { font-size: 88px; font-weight: 800; line-height: 1.13; }
 }
 .resources > *:hover { background: #1858dd; transform: translateY(-2px); }
 .resources img { filter: invert(1); width: 19px; height: 19px; }
-.resources img[src*="play"] { width: 17px; }
+#live-demo { background: var(--blue); font-weight: 650; }
+#live-demo:hover { background: #1049ba; }
+#live-demo span { width: 20px; font: 18px/1 "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", Rocket, sans-serif; }
 .wide, .prose { margin: auto; width: min(100% - 48px, 1050px); }
 .prose { max-width: 860px; }
 .section { padding: 78px 0; }
@@ -190,7 +198,7 @@ html:has(dialog[open]) { overflow: hidden; }
 .status { font-size: 14px; font-weight: 600; color: var(--blue); }
 h3 { font-size: 25px; margin: 6px 0 12px; }
 dialog p { font-size: 16px; line-height: 1.65; }
-.actions { display: flex; gap: 24px; margin-top: 24px; font-size: 15px; }
+.actions { display: flex; flex-wrap: wrap; gap: 14px 24px; margin-top: 24px; font-size: 15px; }
 @media (max-width: 1150px) {
   .hero { padding: 60px 20px 140px; }
   .wave { height: 350px; }
@@ -251,6 +259,10 @@ dialog p { font-size: 16px; line-height: 1.65; }
   pre { font-size: 13px; padding: 16px; white-space: pre-wrap; overflow-wrap: anywhere; }
   .bib-nav { padding: 10px 16px; }
 }
+@media (max-width: 600px) {
+  .resources { display: grid; grid-template-columns: repeat(2, minmax(0, 154px)); }
+  .resources > * { padding: 0 6px; gap: 6px; }
+}
 @media (max-width: 540px) {
   h1 { font-size: 54px; }
   .subtitle { font-size: 19px; margin-top: 14px; }
@@ -258,11 +270,10 @@ dialog p { font-size: 16px; line-height: 1.65; }
   .hero .subtitle > span { max-width: 325px; margin: 3px auto 0; text-wrap: balance; }
   .authors { max-width: 400px; font-size: 14px; }
   .authors span { margin: 0 4px; }
-  .resources { display: grid; grid-template-columns: 126px 126px; }
   .wave { height: 122px; }
   .switcher button { font-size: 13px; padding: 6px 10px; }
   .wide, .prose { width: calc(100% - 34px); }
-  #resource { padding: 26px; }
+  #paper, #models { padding: 26px; }
   .institutions { column-gap: 10px; font-size: 13px; }
   .switcher { gap: 1px; }
   th, td { padding: 12px 6px; }

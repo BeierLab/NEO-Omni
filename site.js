@@ -1,4 +1,7 @@
+const DEMO_URL = 'https://642213dce4e49424f8.gradio.live';
+
 const $ = selector => document.querySelector(selector);
+$('#live-demo').href = DEMO_URL;
 const menu = $('#menu');
 const navigation = $('#navigation');
 
@@ -34,35 +37,11 @@ addEventListener('scroll', markSection, { passive: true });
 addEventListener('resize', markSection);
 markSection();
 
-const resources = {
-  paper: {
-    heading: 'arXiv preprint',
-    text: 'The preprint has not been posted yet. A BibTeX entry for the project is available below.',
-    link: '#citation', action: 'View citation'
-  },
-  models: {
-    heading: 'Model weights',
-    text: 'We plan to release the NEO-Omni-2B and NEO-Omni-9B checkpoints. Compare the two variants on 11 audio and audio-video benchmarks.',
-    link: '#results', action: 'Compare models'
-  },
-  demo: {
-    heading: 'Interactive demo',
-    text: 'The web demo is not live yet. Explore how NEO-Omni matches video frames to the sounds that accompany them.',
-    link: '#method', action: 'Explore method'
-  }
-};
-const resourceDialog = $('#resource');
 document.querySelectorAll('[data-resource]').forEach(button => {
-  button.addEventListener('click', () => {
-    const item = resources[button.dataset.resource];
-    $('#resource-title').textContent = item.heading;
-    $('#resource p').textContent = item.text;
-    $('#related').href = item.link;
-    $('#related').textContent = item.action;
-    resourceDialog.showModal();
-  });
+  const dialog = document.getElementById(button.dataset.resource);
+  button.addEventListener('click', () => dialog.showModal());
 });
-$('#related').addEventListener('click', () => resourceDialog.close());
+$('#paper a[href="#citation"]').addEventListener('click', () => $('#paper').close());
 document.querySelectorAll('dialog').forEach(dialog => {
   dialog.addEventListener('click', event => {
     if (event.target !== dialog) return;
