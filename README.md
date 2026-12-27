@@ -11,8 +11,9 @@
 </p>
 
 <p align="center">
-  <strong><a href="https://beierlab.github.io/Neo-Omni/">Project page</a></strong>
-  &nbsp; · &nbsp; <a href="#release">Release</a>
+  <strong><a href="#quick-start">Quick start</a></strong>
+  &nbsp; · &nbsp; <a href="INFERENCE.md">Inference</a>
+  &nbsp; · &nbsp; <a href="#evaluation">Evaluation</a>
   &nbsp; · &nbsp; <a href="#architecture">Architecture</a>
   &nbsp; · &nbsp; <a href="#results">Results</a>
   &nbsp; · &nbsp; <a href="#citation">Citation</a>
@@ -20,11 +21,63 @@
 
 **NEO-Omni** is a family of native omni-modal models that understand audio, images, video, and text in a single encoder-free backbone. The **2B** and **9B** variants align sounds with video frames on a shared timeline and generate text responses.
 
-## Release
+**Available now:** [Inference code](neo_omni/) for both model sizes and [evaluation tools](benchmarks/README.md) for 13 benchmarks. The **2B and 9B checkpoints**, **interactive demo**, and **arXiv preprint** are coming soon.
 
-The **source code**, **2B and 9B model weights**, **interactive demo**, and **arXiv preprint** are coming soon. We will post links here as each resource becomes available.
+[Project page](https://beierlab.github.io/Neo-Omni/) · [Page source](https://github.com/BeierLab/NEO-Omni/tree/gh-pages) · [Offline preview](https://github.com/BeierLab/NEO-Omni/archive/refs/heads/gh-pages.zip) (extract and open `index.html`)
 
-The [project page source](https://github.com/BeierLab/NEO-Omni/tree/gh-pages) is available now. For an offline preview, [download the site](https://github.com/BeierLab/NEO-Omni/archive/refs/heads/gh-pages.zip), extract it, and open `index.html`.
+## Quick start
+
+Use Python 3.12 and a CUDA GPU with BF16 support. For video, install FFmpeg 6 or newer with both `ffmpeg` and `ffprobe` on your PATH.
+
+```bash
+git clone https://github.com/BeierLab/NEO-Omni.git
+cd NEO-Omni
+python -m pip install -r requirements.txt
+python -m examples.infer --help
+```
+
+**Running inference requires a local checkpoint.** Set `MODEL` to an unpacked 2B or 9B checkpoint and replace the example media paths with your own files. The loader does not download weights.
+
+```bash
+export MODEL=checkpoints/NEO-Omni-2B
+python -m examples.infer --checkpoint "$MODEL" --audio speech.wav \
+    --question "Transcribe the speech in this audio."
+```
+
+To ask about a video and its soundtrack together, pass the video file directly:
+
+```python
+import os
+from neo_omni import NeoOmni
+
+model = NeoOmni.from_pretrained(os.environ["MODEL"], device="cuda")
+result = model.generate(
+    "What happens on screen when the music stops?",
+    video="scene.mp4",
+    max_new_tokens=512,
+)
+print(result["prediction"])
+```
+
+The [inference guide](INFERENCE.md) covers checkpoint layout, images, multiple audio clips, silent video, separate audio tracks, and reasoning modes.
+
+## Evaluation
+
+The [benchmark runner](benchmarks/run.py) supports the 5 audio and 6 audio-video benchmarks in [Results](#results), plus LibriSpeech and MMLU-Redux. Install the evaluation dependencies and run the tests without a checkpoint or datasets:
+
+```bash
+python -m pip install -r benchmarks/requirements.txt
+python -m unittest discover -s tests -v
+```
+
+With `MODEL` set and MMAU downloaded separately, check two examples before running the full split:
+
+```bash
+python -m benchmarks.run mmau --checkpoint "$MODEL" \
+    --data data/MMAU-test-mini --output outputs/mmau-check.jsonl --limit 2
+```
+
+See the [evaluation guide](benchmarks/README.md) for dataset layouts, decoding settings, and metrics. **Big Bench Audio**, **MER-UniBench**, and the open-ended and instruction-following questions in **MMAU-Pro** require separate judging. The runner exports predictions locally. Strict automatic scores may differ from the reviewed results below.
 
 ## Architecture
 
