@@ -2,7 +2,9 @@
 
 This branch contains the static project page for **From Pixels to Sounds – Towards Native Omni-Modal Understanding**. The [main branch](https://github.com/BeierLab/NEO-Omni/tree/main) hosts the model repository.
 
-Open `index.html` in a browser to preview the site. No build step or package installation is required. GitHub Pages serves the root of `gh-pages`.
+Open `index.html` in a browser to preview the site. No build step or package installation is required.
+
+To publish, open [Settings → Pages](https://github.com/BeierLab/NEO-Omni/settings/pages), choose **Deploy from a branch**, select `project-page` and `/ (root)`, and click **Save**. Subsequent pushes to this branch update the [project page](https://beierlab.github.io/NEO-Omni/).
 
 - **Live Demo:** Change `DEMO_URL` at the top of `site.js` when the public endpoint changes. The 9B demo runs independently and opens in a new tab.
 - **Releases:** The Hugging Face links are in the model dialog in `index.html`. Remove the access notice when both checkpoints are public. Update the project citation in both branches when the preprint is posted.
