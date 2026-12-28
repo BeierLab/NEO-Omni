@@ -25,7 +25,7 @@
 
 **Hugging Face:** [NEO-Omni-9B](https://huggingface.co/nn-wang/Neo-Omni-v1-1226-9B) · [NEO-Omni-2B](https://huggingface.co/nn-wang/Neo-Omni-v1-1226-2B). Access may be restricted until the weights finish uploading.
 
-[Project page](https://beierlab.github.io/Neo-Omni/) · [Page source](https://github.com/BeierLab/NEO-Omni/tree/gh-pages) · [Offline preview](https://github.com/BeierLab/NEO-Omni/archive/refs/heads/gh-pages.zip) (extract and open `index.html`)
+[Project page](https://beierlab.github.io/NEO-Omni/) · [Page source](https://github.com/BeierLab/NEO-Omni/tree/project-page) · [Offline preview](https://github.com/BeierLab/NEO-Omni/archive/refs/heads/project-page.zip) (extract and open `index.html`)
 
 ## Quick start
 
@@ -84,7 +84,7 @@ See the [evaluation guide](benchmarks/README.md) for dataset layouts, decoding s
 ## Architecture
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/BeierLab/NEO-Omni/gh-pages/assets/overview.png" width="100%" alt="Audio, visual patches, and text enter a single NEO-Omni backbone as an interleaved sequence.">
+  <img src="https://raw.githubusercontent.com/BeierLab/NEO-Omni/project-page/assets/overview.png" width="100%" alt="Audio, visual patches, and text enter a single NEO-Omni backbone as an interleaved sequence.">
 </p>
 
 - **One backbone.** Lightweight embedding layers map audio, visual patches, and words into the same token space without separate pretrained audio or vision encoders.
