@@ -27,7 +27,7 @@
 
 **NEO-Omni** is a family of native omni-modal models that understand audio, images, video, and text in a single encoder-free backbone. The **2B** and **9B** variants align sounds with video frames on a shared timeline and generate text responses.
 
-Try **NEO-Omni-9B** in the [live demo on the project page](https://beierlab.github.io/NEO-Omni/#live-demo), or run either checkpoint locally with the [inference code](neo_omni/).
+Try **NEO-Omni-9B** in the [live demo](https://beierlab.github.io/NEO-Omni/#demo), or run either checkpoint locally with the [inference code](neo_omni/).
 
 ## Quick start
 
