@@ -11,6 +11,12 @@
 </p>
 
 <p align="center">
+  <a href="https://beierlab.github.io/NEO-Omni/"><img alt="Project Page" src="https://img.shields.io/badge/Project%20Page-155AEC?style=flat-square&amp;logo=googlechrome&amp;logoColor=white"></a>
+  <a href="https://huggingface.co/nn-wang/Neo-Omni-v1-1226-2B"><img alt="Hugging Face 2B" src="https://img.shields.io/badge/Hugging%20Face-2B-2457A7?style=flat-square&amp;logo=huggingface&amp;logoColor=FFD21E"></a>
+  <a href="https://huggingface.co/nn-wang/Neo-Omni-v1-1226-9B"><img alt="Hugging Face 9B" src="https://img.shields.io/badge/Hugging%20Face-9B-2457A7?style=flat-square&amp;logo=huggingface&amp;logoColor=FFD21E"></a>
+</p>
+
+<p align="center">
   <strong><a href="#quick-start">Quick start</a></strong>
   &nbsp; · &nbsp; <a href="INFERENCE.md">Inference</a>
   &nbsp; · &nbsp; <a href="#evaluation">Evaluation</a>
@@ -21,11 +27,7 @@
 
 **NEO-Omni** is a family of native omni-modal models that understand audio, images, video, and text in a single encoder-free backbone. The **2B** and **9B** variants align sounds with video frames on a shared timeline and generate text responses.
 
-**Available now:** [Inference code](neo_omni/) for both model sizes and [evaluation tools](benchmarks/README.md) for 13 benchmarks. Select **Live Demo** on the project page to try NEO-Omni-9B in your browser. The arXiv preprint is coming soon.
-
-**Hugging Face:** [NEO-Omni-9B](https://huggingface.co/nn-wang/Neo-Omni-v1-1226-9B) · [NEO-Omni-2B](https://huggingface.co/nn-wang/Neo-Omni-v1-1226-2B). Access may be restricted until the weights finish uploading.
-
-[Project page](https://beierlab.github.io/NEO-Omni/) · [Page source](https://github.com/BeierLab/NEO-Omni/tree/project-page) · [Offline preview](https://github.com/BeierLab/NEO-Omni/archive/refs/heads/project-page.zip) (extract and open `index.html`)
+Try **NEO-Omni-9B** in the [live demo on the project page](https://beierlab.github.io/NEO-Omni/#live-demo), or run either checkpoint locally with the [inference code](neo_omni/).
 
 ## Quick start
 
@@ -38,10 +40,12 @@ python -m pip install -r requirements.txt
 python -m examples.infer --help
 ```
 
-**Running inference requires a local checkpoint.** Set `MODEL` to an unpacked 2B or 9B checkpoint and replace the example media paths with your own files. The loader does not download weights.
+Download the 2B checkpoint with the Hugging Face CLI, or set `SIZE=9B` for the larger model. The model loader reads local files only. Replace the example media paths with your own files.
 
 ```bash
-export MODEL=checkpoints/NEO-Omni-2B
+SIZE=2B
+export MODEL="checkpoints/NEO-Omni-$SIZE"
+hf download "nn-wang/Neo-Omni-v1-1226-$SIZE" --local-dir "$MODEL"
 python -m examples.infer --checkpoint "$MODEL" --audio speech.wav \
     --question "Transcribe the speech in this audio."
 ```
@@ -65,7 +69,7 @@ The [inference guide](INFERENCE.md) covers checkpoint layout, images, multiple a
 
 ## Evaluation
 
-The [benchmark runner](benchmarks/run.py) supports the 5 audio and 6 audio-video benchmarks in [Results](#results), plus LibriSpeech and MMLU-Redux. Install the evaluation dependencies and run the tests without a checkpoint or datasets:
+The [benchmark runner](benchmarks/run.py) supports the 4 audio and 6 audio-video benchmarks in [Results](#results). See the [evaluation guide](benchmarks/README.md) for additional tasks. Install the evaluation dependencies and run the tests without a checkpoint or datasets:
 
 ```bash
 python -m pip install -r benchmarks/requirements.txt
@@ -79,7 +83,7 @@ python -m benchmarks.run mmau --checkpoint "$MODEL" \
     --data data/MMAU-test-mini --output outputs/mmau-check.jsonl --limit 2
 ```
 
-See the [evaluation guide](benchmarks/README.md) for dataset layouts, decoding settings, and metrics. **Big Bench Audio**, **MER-UniBench**, and the open-ended and instruction-following questions in **MMAU-Pro** require separate judging. The runner exports predictions locally. Strict automatic scores may differ from the reviewed results below.
+The runner exports predictions locally. **MER-UniBench** and the open-ended and instruction-following parts of **MMAU-Pro** require separate judging. Strict automatic scores may differ from the reviewed results below.
 
 ## Architecture
 
@@ -93,17 +97,20 @@ See the [evaluation guide](benchmarks/README.md) for dataset layouts, decoding s
 
 ## Results
 
-Across 11 benchmarks, **NEO-Omni-9B** outperforms Gemma 4 12B Unified on **10 of 11** and gains **8.34 points** on average. Both variants surpass Gemma on all six audio-video benchmarks. The 9B model also outperforms Qwen3-Omni-30B-A3B on four of those six.
+**NEO-Omni-9B** outperforms Gemma 4 12B Unified on **all 10 benchmarks** by an average of **9.58 points**. **NEO-Omni-2B** leads on **8 of 10**, with an average gain of **6.86 points** across the full set. Both variants outperform Gemma on all 6 audio-video benchmarks.
 
-| Model | Audio (5) | Audio-video (6) | Overall (11) |
+| Model | Audio (4) | Audio-video (6) | Overall (10) |
 | :--- | ---: | ---: | ---: |
-| **NEO-Omni-9B** | **61.61** | **58.08** | **59.68** |
-| **NEO-Omni-2B** | **56.33** | **56.20** | **56.26** |
-| Gemma 4 12B Unified | 57.33 | 46.35 | 51.34 |
-| Qwen3-Omni-30B-A3B | 70.78 | 57.00 | 63.26 |
-| MiniCPM-o 4.5 | 63.61 | 61.09 | 62.24 |
+| **NEO-Omni-9B** | 62.14 | 58.08 | 59.70 |
+| **NEO-Omni-2B** | 58.17 | 56.20 | 56.99 |
+| Gemma 4 12B Unified | 55.79 | 46.35 | 50.12 |
+| Qwen3-Omni-30B-A3B | 68.53 | 57.00 | 61.61 |
+| MiniCPM-o 4.5 | 58.32 | 61.09 | 59.98 |
+| Qwen2.5-Omni-7B | 59.63 | 49.66 | 53.65 |
 
-Each benchmark contributes equally to the overall mean. Higher scores are better.
+Each of the 10 benchmarks has equal weight. We calculate means and differences before rounding to two decimal places. MER-UniBench counts as one benchmark and reports the mean across its nine subsets.
+
+On audio-video understanding, NEO-Omni-9B outperforms Qwen3-Omni-30B-A3B on **4 of 6** benchmarks, averaging **58.08 vs. 57.00**. The 9B and 2B variants rank first and second on MER-UniBench among the models in the paper.
 
 <details>
 <summary><strong>Audio understanding</strong></summary>
@@ -114,7 +121,6 @@ Each benchmark contributes equally to the overall mean. Higher scores are better
 | MMAU-Pro | 52.08 | 56.27 |
 | MMAR | 52.80 | 56.80 |
 | MMSU | 54.38 | 59.98 |
-| Big Bench Audio (speech-to-text) | 49.00 | 59.50 |
 
 </details>
 
@@ -140,6 +146,6 @@ Each benchmark contributes equally to the overall mean. Higher scores are better
   author = {Wang, Ningning and Han, Zhiyuan and Tong, Wenwen and Guo, Hewei
             and Diao, Haiwen and Wang, Jiahao and Lu, Lewei and Liu, Ziwei
             and Zhu, Beier and Yang, Xun},
-  url    = {https://github.com/BeierLab/NEO-Omni}
+  url    = {https://beierlab.github.io/NEO-Omni}
 }
 ```
