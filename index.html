@@ -14,8 +14,8 @@
   <meta property="og:image" content="https://raw.githubusercontent.com/BeierLab/NEO-Omni/main/assets/neo-omni.png">
   <link rel="preload" as="image" href="assets/pixels-to-sounds.webp" fetchpriority="high">
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=2">
-  <script src="site.js?v=3" defer></script>
+  <link rel="stylesheet" href="style.css?v=3">
+  <script src="site.js?v=4" defer></script>
 </head>
 <body id="top">
   <header>
@@ -103,10 +103,24 @@
       <div class="wide">
         <h2>Benchmark results</h2>
         <p class="lead">NEO-Omni-9B outperforms Qwen3-Omni-30B-A3B on 4 of 6 audio-video benchmarks, averaging <strong>58.08 vs. 57.00</strong>. On MER-UniBench, NEO-Omni-9B and NEO-Omni-2B rank first and second in our comparison with scores of <strong>73.15</strong> and <strong>71.57</strong>.</p>
-        <div class="switcher" role="group" aria-label="Benchmark group">
-          <button aria-pressed="true" data-group="all">Summary</button>
-          <button aria-pressed="false" data-group="audio">Audio</button>
-          <button aria-pressed="false" data-group="video">Audio-video</button>
+        <div class="result-controls">
+          <div class="switcher" id="benchmark-group" role="group" aria-label="Benchmark group">
+            <button aria-pressed="true" data-group="all">All</button>
+            <button aria-pressed="false" data-group="audio">Audio</button>
+            <button aria-pressed="false" data-group="video">Audio-video</button>
+          </div>
+          <div class="switcher" id="benchmark-view" role="group" aria-label="Results view">
+            <button aria-pressed="true" data-view="charts" aria-label="Charts" title="Charts">
+              <img src="assets/icons/chart-column.svg" alt="" width="18" height="18"><span>Charts</span>
+            </button>
+            <button aria-pressed="false" data-view="table" aria-label="Table" title="Table">
+              <img src="assets/icons/table.svg" alt="" width="18" height="18"><span>Table</span>
+            </button>
+          </div>
+        </div>
+        <div id="charts">
+          <div id="legend" role="group" aria-label="Highlight model"></div>
+          <div id="plots"></div>
         </div>
         <div class="table-wrap" tabindex="0" role="region" aria-label="Benchmark scores">
           <table id="scores">

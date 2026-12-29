@@ -45,8 +45,8 @@ lightbox.addEventListener('click', event => {
       event.clientY < rect.top || event.clientY > rect.bottom) lightbox.close();
 });
 
-function switcher(section, select) {
-  const buttons = document.querySelectorAll(section + ' .switcher button');
+function switcher(selector, select) {
+  const buttons = document.querySelectorAll(selector + ' button');
   for (const button of buttons) {
     button.addEventListener('click', () => {
       buttons.forEach(item => item.setAttribute('aria-pressed', item === button));
@@ -91,7 +91,7 @@ function useOriginalDiagram() {
 diagram.addEventListener('error', useOriginalDiagram);
 if (diagram.complete && !diagram.naturalWidth) useOriginalDiagram();
 
-switcher('#method', ({ figure }) => {
+switcher('#method .switcher', ({ figure }) => {
   const selected = figures[figure];
   diagram.src = selected.image?.src || selected.src;
   diagram.alt = selected.alt;
@@ -132,17 +132,73 @@ const subsets = {
     note: 'Overall is the mean of all 10 benchmark scores, weighted equally.'
   },
   audio: {
+    label: 'Audio perception and reasoning',
     names: audio, scores: a => a,
     note: 'NEO-Omni is evaluated on the MMAU test-mini split. MMAU-Pro reports the aggregate score.'
   },
   video: {
+    label: 'Audio-video understanding',
     names: video, scores: (a, v) => v,
     note: 'MER-UniBench counts as one benchmark and uses the mean across its nine subsets.'
   }
 };
 
-function showResults({ group }) {
+const taskLabels = {
+  MMSU: 'Spoken language understanding',
+  'MER-UniBench': 'Multimodal emotion understanding'
+};
+
+function plotGroup(group) {
+  const { label, names, scores } = subsets[group];
+  const series = models.map(([model, a, v]) => [model, scores(a, v)]);
+  const charts = names.map((name, i) => {
+    const max = Math.max(...series.map(([, values]) => values[i]));
+    const ceiling = Math.ceil(max / 20) * 20;
+    const ticks = Array.from({ length: ceiling / 20 + 1 }, (_, j) => `<span>${ceiling - j * 20}</span>`);
+    const bars = series.map(([model, values]) => `
+      <li data-model="${model}" style="height:${100 * values[i] / ceiling}%">
+        <span class="bar-name">${model}</span>
+        <span class="bar-score">${values[i].toFixed(2)}</span>
+      </li>`);
+    return `<figure class="plot">
+      <figcaption><strong>${name}</strong>${taskLabels[name] || label}</figcaption>
+      <div class="plot-area">
+        <div class="ticks" aria-hidden="true">${ticks.join('')}</div>
+        <ul aria-label="${name} scores">${bars.join('')}</ul>
+      </div>
+    </figure>`;
+  });
+  return `<div class="plot-grid" data-category="${group}">${charts.join('')}</div>`;
+}
+
+$('#plots').innerHTML = plotGroup('audio') + plotGroup('video');
+$('#legend').innerHTML = models.map(([model]) =>
+  `<button data-model="${model}" aria-pressed="false">${model}</button>`).join('');
+$('#legend').addEventListener('click', event => {
+  const selected = event.target.closest('button');
+  if (!selected) return;
+  const active = selected.getAttribute('aria-pressed') === 'false';
+  for (const item of document.querySelectorAll('#charts [data-model]')) {
+    const matches = selected.dataset.model === item.dataset.model;
+    item.classList.toggle('muted', active && !matches);
+    if (item.matches('button')) item.setAttribute('aria-pressed', active && matches);
+  }
+});
+
+function showResults() {
+  const group = $('#benchmark-group [aria-pressed="true"]').dataset.group;
+  const chartView = $('#benchmark-view [aria-pressed="true"]').dataset.view === 'charts';
+  $('#benchmark-group [data-group="all"]').textContent = chartView ? 'All' : 'Summary';
+  $('#charts').hidden = !chartView;
+  $('.table-wrap').hidden = chartView;
+  for (const grid of document.querySelectorAll('.plot-grid')) {
+    grid.hidden = group !== 'all' && group !== grid.dataset.category;
+  }
   const { names, scores, note } = subsets[group];
+  $('#metric').textContent = (chartView && group === 'all'
+    ? `${audio.length} audio and ${video.length} audio-video benchmarks.` : note) + ' Higher is better.';
+  if (chartView) return;
+
   const table = $('#scores');
   const rows = models.map(([model, a, v]) => [model, ...scores(a, v)]);
   const best = names.map((_, i) => Math.max(...rows.map(row => row[i + 1])));
@@ -155,10 +211,10 @@ function showResults({ group }) {
       model + '</th>' + cells.join('') + '</tr>';
   }).join('');
   table.parentElement.scrollLeft = 0;
-  $('#metric').textContent = note + ' Higher is better.';
 }
-switcher('#results', showResults);
-showResults({ group: 'all' });
+switcher('#benchmark-group', showResults);
+switcher('#benchmark-view', showResults);
+showResults();
 
 const csv = [
   ['Model', ...audio, ...video, 'Audio mean', 'Audio-video mean', 'Overall'],
