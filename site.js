@@ -37,18 +37,12 @@ addEventListener('scroll', markSection, { passive: true });
 addEventListener('resize', markSection);
 markSection();
 
-document.querySelectorAll('[data-resource]').forEach(button => {
-  const dialog = document.getElementById(button.dataset.resource);
-  button.addEventListener('click', () => dialog.showModal());
-});
-$('#paper a[href="#citation"]').addEventListener('click', () => $('#paper').close());
-document.querySelectorAll('dialog').forEach(dialog => {
-  dialog.addEventListener('click', event => {
-    if (event.target !== dialog) return;
-    const rect = dialog.getBoundingClientRect();
-    if (event.clientX < rect.left || event.clientX > rect.right ||
-        event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
-  });
+const lightbox = $('#lightbox');
+lightbox.addEventListener('click', event => {
+  if (event.target !== lightbox) return;
+  const rect = lightbox.getBoundingClientRect();
+  if (event.clientX < rect.left || event.clientX > rect.right ||
+      event.clientY < rect.top || event.clientY > rect.bottom) lightbox.close();
 });
 
 function switcher(section, select) {
@@ -85,35 +79,36 @@ $('#enlarge').addEventListener('click', event => {
   const image = $('#lightbox .scroll img');
   image.src = $('#diagram').src;
   image.alt = $('#diagram').alt;
-  $('#lightbox').showModal();
+  lightbox.showModal();
   $('.scroll').scrollLeft = 0;
 });
 
 // Paper Tables 1 and 2. Each benchmark has equal weight, including MER-UniBench.
-const audio = ['MMAU', 'MMAU-Pro', 'MMAR', 'MMSU', 'Big Bench Audio'];
+const audio = ['MMAU', 'MMAU-Pro', 'MMAR', 'MMSU'];
 const video = ['Daily-Omni', 'Video-Holmes', 'WorldSense', 'JointAVBench', 'OmniVideoBench', 'MER-UniBench'];
 const models = [
-  ['NEO-Omni-9B', [75.50, 56.27, 56.80, 59.98, 59.50], [73.18, 56.61, 45.68, 62.25, 37.60, 73.15]],
-  ['NEO-Omni-2B', [73.40, 52.08, 52.80, 54.38, 49.00], [70.68, 56.23, 45.62, 56.89, 36.20, 71.57]],
-  ['Gemma 4 12B Unified', [64.80, 45.38, 55.40, 57.58, 63.50], [60.23, 44.42, 39.66, 41.96, 28.60, 63.20]],
-  ['Qwen3-Omni-30B-A3B', [77.50, 61.22, 66.40, 69.00, 79.80], [71.85, 50.40, 54.00, 53.10, 43.90, 68.74]],
-  ['MiniCPM-o 4.5', [76.90, 39.65, 55.75, 60.96, 84.80], [80.20, 64.30, 55.70, 60.00, 36.90, 69.44]]
+  ['NEO-Omni-9B', [75.50, 56.27, 56.80, 59.98], [73.18, 56.61, 45.68, 62.25, 37.60, 73.15]],
+  ['NEO-Omni-2B', [73.40, 52.08, 52.80, 54.38], [70.68, 56.23, 45.62, 56.89, 36.20, 71.57]],
+  ['Gemma 4 12B Unified', [64.80, 45.38, 55.40, 57.58], [60.23, 44.42, 39.66, 41.96, 28.60, 63.20]],
+  ['Qwen3-Omni-30B-A3B', [77.50, 61.22, 66.40, 69.00], [71.85, 50.40, 54.00, 53.10, 43.90, 68.74]],
+  ['MiniCPM-o 4.5', [76.90, 39.65, 55.75, 60.96], [80.20, 64.30, 55.70, 60.00, 36.90, 69.44]],
+  ['Qwen2.5-Omni-7B', [71.50, 52.20, 56.70, 58.10], [62.07, 39.10, 45.40, 56.50, 29.30, 65.61]]
 ];
 function mean(scores) {
   const sum = scores.reduce((total, score) => total + Math.round(score * 100), 0);
   return Math.round(sum / scores.length) / 100;
 }
 
-const columns = ['Audio', 'Audio-video', 'Overall'];
+const columns = ['Audio (4)', 'Audio-video (6)', 'Overall (10)'];
 const subsets = {
   all: {
     names: columns,
     scores: (a, v) => [mean(a), mean(v), mean([...a, ...v])],
-    note: 'Overall is the unweighted mean of 5 audio and 6 audio-video scores.'
+    note: 'Overall is the mean of all 10 benchmark scores, weighted equally.'
   },
   audio: {
     names: audio, scores: a => a,
-    note: 'Big Bench Audio uses speech-to-text evaluation.'
+    note: 'NEO-Omni is evaluated on the MMAU test-mini split. MMAU-Pro reports the aggregate score.'
   },
   video: {
     names: video, scores: (a, v) => v,
