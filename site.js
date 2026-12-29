@@ -1,5 +1,3 @@
-const DEMO_URL = 'https://642213dce4e49424f8.gradio.live';
-
 const $ = selector => document.querySelector(selector);
 $('#live-demo').href = DEMO_URL;
 const menu = $('#menu');

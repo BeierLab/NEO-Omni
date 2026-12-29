@@ -6,7 +6,7 @@
 
 NEO-Omni processes audio, video, images, and text in a single encoder-free backbone. The 9B model outperforms Gemma 4 12B Unified on all 10 audio and audio-video benchmarks by an average of 9.58 points. The 2B model leads on 8 of 10, including all 6 audio-video benchmarks.
 
-- [Try NEO-Omni-9B](https://beierlab.github.io/NEO-Omni/#live-demo)
+- [Try NEO-Omni-9B](https://beierlab.github.io/NEO-Omni/#demo)
 - [Compare benchmark scores and download the results](https://beierlab.github.io/NEO-Omni/#results)
 - [Run inference](https://github.com/BeierLab/NEO-Omni/blob/main/INFERENCE.md) · [Evaluate a model](https://github.com/BeierLab/NEO-Omni/blob/main/benchmarks/README.md)
 - [Cite NEO-Omni](https://beierlab.github.io/NEO-Omni/#citation)
