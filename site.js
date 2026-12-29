@@ -55,30 +55,55 @@ function switcher(section, select) {
   }
 }
 
+const diagram = $('#diagram');
 const figures = {
-  overview: { alt: $('#diagram').alt, caption: $('figcaption').textContent },
+  overview: { src: diagram.src, alt: diagram.alt, caption: $('figcaption').textContent },
   rope: {
+    src: 'assets/rope.webp',
     alt: 'Native RoPE assigns a shared temporal index to each frame and its corresponding audio tokens. Native attention follows the interleaved sequence.',
     caption: 'Native RoPE aligns sound and video on an absolute timeline. At 25 audio tokens per second, a frame at 4 seconds and its corresponding audio token both receive temporal index 100.'
   },
   training: {
+    src: 'assets/training.webp',
     alt: 'Pre-training on speech and text, mid-training on audio followed by audio-video, and supervised fine-tuning on 1.44 million examples.',
     caption: 'Training starts with speech recognition and translation, then progresses to audio and audio-video understanding. We finish with supervised fine-tuning on 1.44 million examples.'
   }
 };
-switcher('#method', ({ figure }) => {
-  const diagram = $('#diagram');
-  diagram.src = 'assets/' + figure + '.png';
-  diagram.alt = figures[figure].alt;
+
+// Keep the decoded images available without competing with the initial page.
+window.addEventListener('load', () => {
+  for (const figure of [figures.rope, figures.training]) {
+    const image = new Image();
+    image.fetchPriority = 'low';
+    image.src = figure.src;
+    figure.image = image;
+    image.decode().catch(() => {
+      image.src = figure.src.replace('.webp', '.png');
+    });
+  }
+});
+
+function useOriginalDiagram() {
+  if (!diagram.src.endsWith('.webp')) return;
+  diagram.src = diagram.src.replace('.webp', '.png');
   $('#enlarge').href = diagram.src;
-  $('figcaption').textContent = figures[figure].caption;
+}
+diagram.addEventListener('error', useOriginalDiagram);
+if (diagram.complete && !diagram.naturalWidth) useOriginalDiagram();
+
+switcher('#method', ({ figure }) => {
+  const selected = figures[figure];
+  diagram.src = selected.image?.src || selected.src;
+  diagram.alt = selected.alt;
+  $('#enlarge').href = diagram.src;
+  $('figcaption').textContent = selected.caption;
 });
 $('#enlarge').addEventListener('click', event => {
   if (event.ctrlKey || event.metaKey || event.shiftKey) return;
   event.preventDefault();
   const image = $('#lightbox .scroll img');
-  image.src = $('#diagram').src;
-  image.alt = $('#diagram').alt;
+  image.src = diagram.src;
+  image.alt = diagram.alt;
   lightbox.showModal();
   $('.scroll').scrollLeft = 0;
 });
