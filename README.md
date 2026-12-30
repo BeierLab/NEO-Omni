@@ -1,6 +1,6 @@
 # NEO-Omni project page
 
-[![Project Page](https://img.shields.io/badge/Project%20Page-155AEC?style=flat-square&logo=googlechrome&logoColor=white)](https://beierlab.github.io/NEO-Omni/) [![GitHub](https://img.shields.io/badge/GitHub-181717?style=flat-square&logo=github&logoColor=white)](https://github.com/BeierLab/NEO-Omni) [![Hugging Face 2B](https://img.shields.io/badge/Hugging%20Face-2B-2457A7?style=flat-square&logo=huggingface&logoColor=FFD21E)](https://huggingface.co/nn-wang/Neo-Omni-v1-1226-2B) [![Hugging Face 9B](https://img.shields.io/badge/Hugging%20Face-9B-2457A7?style=flat-square&logo=huggingface&logoColor=FFD21E)](https://huggingface.co/nn-wang/Neo-Omni-v1-1226-9B)
+[![Project Page](https://img.shields.io/badge/Project%20Page-155AEC?style=flat-square&logo=googlechrome&logoColor=white)](https://beierlab.github.io/NEO-Omni/) [![arXiv:2612.46057](https://img.shields.io/badge/arXiv-2612.46057-B31B1B?style=flat-square&logo=arxiv&logoColor=white)](https://arxiv.org/abs/2612.46057) [![GitHub](https://img.shields.io/badge/GitHub-181717?style=flat-square&logo=github&logoColor=white)](https://github.com/BeierLab/NEO-Omni) [![Hugging Face 2B](https://img.shields.io/badge/Hugging%20Face-2B-2457A7?style=flat-square&logo=huggingface&logoColor=FFD21E)](https://huggingface.co/nn-wang/Neo-Omni-v1-1226-2B) [![Hugging Face 9B](https://img.shields.io/badge/Hugging%20Face-9B-2457A7?style=flat-square&logo=huggingface&logoColor=FFD21E)](https://huggingface.co/nn-wang/Neo-Omni-v1-1226-9B)
 
 **From Pixels to Sounds – Towards Native Omni-Modal Understanding**
 
@@ -11,4 +11,4 @@ NEO-Omni processes audio, video, images, and text in a single encoder-free backb
 - [Run inference](https://github.com/BeierLab/NEO-Omni/blob/main/INFERENCE.md) · [Evaluate a model](https://github.com/BeierLab/NEO-Omni/blob/main/benchmarks/README.md)
 - [Cite NEO-Omni](https://beierlab.github.io/NEO-Omni/#citation)
 
-Typography: [Inter](assets/fonts/Inter-LICENSE.txt) and [Plus Jakarta Sans](assets/fonts/Jakarta-LICENSE.txt). Icons: [Lucide](assets/icons/LICENSE), the GitHub mark via [Simple Icons](https://simpleicons.org/), and a single-glyph [Noto Color Emoji](assets/fonts/NotoColorEmoji-LICENSE.txt) fallback for the demo button.
+Typography: [Inter](assets/fonts/Inter-LICENSE.txt) and [Plus Jakarta Sans](assets/fonts/Jakarta-LICENSE.txt). Icons: [Lucide](assets/icons/LICENSE), the GitHub and arXiv marks via [Simple Icons](https://simpleicons.org/), and a single-glyph [Noto Color Emoji](assets/fonts/NotoColorEmoji-LICENSE.txt) fallback for the demo button.
