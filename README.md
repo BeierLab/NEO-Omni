@@ -142,11 +142,15 @@ On audio-video understanding, NEO-Omni-9B outperforms Qwen3-Omni-30B-A3B on **4 
 ## Citation
 
 ```bibtex
-@misc{wang_neo_omni,
-  title  = {From Pixels to Sounds -- Towards Native Omni-Modal Understanding},
-  author = {Wang, Ningning and Han, Zhiyuan and Tong, Wenwen and Guo, Hewei
-            and Diao, Haiwen and Wang, Jiahao and Lu, Lewei and Liu, Ziwei
-            and Zhu, Beier and Yang, Xun},
-  url    = {https://beierlab.github.io/NEO-Omni}
+@misc{wang2026pixelssoundsnative,
+  title={From Pixels to Sounds -- Towards Native Omni-Modal Understanding},
+  author={Ningning Wang and Zhiyuan Han and Wenwen Tong and Hewei Guo
+          and Haiwen Diao and Jiahao Wang and Lewei Lu and Ziwei Liu
+          and Beier Zhu and Xun Yang},
+  year={2026},
+  eprint={2612.46057},
+  archivePrefix={arXiv},
+  primaryClass={cs.AI},
+  url={https://arxiv.org/abs/2612.46057},
 }
 ```
