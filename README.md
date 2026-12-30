@@ -12,6 +12,7 @@
 
 <p align="center">
   <a href="https://beierlab.github.io/NEO-Omni/"><img alt="Project Page" src="https://img.shields.io/badge/Project%20Page-155AEC?style=flat-square&amp;logo=googlechrome&amp;logoColor=white"></a>
+  <a href="https://arxiv.org/abs/2612.46057"><img alt="arXiv:2612.46057" src="https://img.shields.io/badge/arXiv-2612.46057-B31B1B?style=flat-square&amp;logo=arxiv&amp;logoColor=white"></a>
   <a href="https://huggingface.co/nn-wang/Neo-Omni-v1-1226-2B"><img alt="Hugging Face 2B" src="https://img.shields.io/badge/Hugging%20Face-2B-2457A7?style=flat-square&amp;logo=huggingface&amp;logoColor=FFD21E"></a>
   <a href="https://huggingface.co/nn-wang/Neo-Omni-v1-1226-9B"><img alt="Hugging Face 9B" src="https://img.shields.io/badge/Hugging%20Face-9B-2457A7?style=flat-square&amp;logo=huggingface&amp;logoColor=FFD21E"></a>
 </p>
